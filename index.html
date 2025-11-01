@@ -43,6 +43,51 @@
             transform: translateY(-2px);
             box-shadow: 0 8px 20px -5px var(--color-primary);
         }
+        /* Hero slider styles */
+        .slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -20px rgba(15, 118, 110, 0.45);
+            background-color: white;
+        }
+        .slider-track {
+            display: flex;
+            transition: transform 0.7s ease-in-out;
+        }
+        .slider-slide {
+            min-width: 100%;
+        }
+        .slider-slide img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .slider-indicators {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background-color: rgba(15, 118, 110, 0.25);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .slider-dot:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+        .slider-dot.active {
+            background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+            width: 30px;
+        }
     </style>
 </head>
 <body class="antialiased">
@@ -53,10 +98,7 @@
             <div class="flex justify-between items-center h-20">
                 <!-- Logo/Brand Name -->
                 <a href="#" class="flex items-center space-x-2">
-                    <!-- Simple SVG Battery Icon -->
-                    <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 14h-2V7h2v9z"/>
-                    </svg>
+                    <img src="assets/images/logo.svg" alt="Lithon Energy logo" class="w-12 h-12 object-contain" />
                     <span class="text-2xl font-extrabold text-gray-900">Lithon<span class="text-green-600">Energy.</span></span>
                 </a>
 
@@ -92,7 +134,7 @@
         <!-- 1. Hero Section -->
         <section class="relative pt-24 pb-32 overflow-hidden bg-gray-50">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="lg:flex lg:items-center lg:justify-between">
+                <div class="lg:flex lg:items-center lg:justify-between lg:space-x-12">
                     <!-- Text Content -->
                     <div class="lg:w-1/2">
                         <h1 class="text-5xl sm:text-6xl font-extrabold tracking-tight leading-tight text-gray-900">
@@ -113,13 +155,26 @@
                         </div>
                     </div>
 
-                    <!-- Image/Visual Placeholder -->
-                    <div class="mt-12 lg:mt-0 lg:w-5/12">
-                        <img class="w-full rounded-2xl shadow-2xl transform hover:scale-[1.01] transition duration-500 ease-in-out" 
-                            src="https://placehold.co/600x400/059669/ffffff?text=High-Capacity+Battery+Pack" 
-                            alt="High-Capacity Battery Pack Assembly"
-                            onerror="this.onerror=null; this.src='https://placehold.co/600x400/059669/ffffff?text=Battery+Solutions+Visual';"
-                        >
+                    <!-- Hero Slider -->
+                    <div class="mt-16 lg:mt-0 lg:w-1/2">
+                        <div class="slider" id="hero-slider" role="region" aria-label="Lithon Energy featured solutions">
+                            <div class="slider-track">
+                                <div class="slider-slide">
+                                    <img src="assets/images/slide1.svg" alt="Lithon Energy smart EV battery pack" loading="lazy">
+                                </div>
+                                <div class="slider-slide">
+                                    <img src="assets/images/slide2.svg" alt="Solar storage and grid balancing solution" loading="lazy">
+                                </div>
+                                <div class="slider-slide">
+                                    <img src="assets/images/slide3.svg" alt="Energy analytics and predictive maintenance dashboard" loading="lazy">
+                                </div>
+                            </div>
+                            <div class="slider-indicators">
+                                <button class="slider-dot active" data-slide="0" aria-label="Show slide 1"></button>
+                                <button class="slider-dot" data-slide="1" aria-label="Show slide 2"></button>
+                                <button class="slider-dot" data-slide="2" aria-label="Show slide 3"></button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -404,6 +459,55 @@
                 });
             });
         });
+
+        // Hero slider functionality
+        const slider = document.getElementById('hero-slider');
+        if (slider) {
+            const track = slider.querySelector('.slider-track');
+            const slides = slider.querySelectorAll('.slider-slide');
+            const dots = slider.querySelectorAll('.slider-dot');
+            let index = 0;
+            let autoplayId = null;
+
+            const updateSlides = () => {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot, dotIndex) => {
+                    dot.classList.toggle('active', dotIndex === index);
+                });
+            };
+
+            const goToSlide = (targetIndex) => {
+                index = (targetIndex + slides.length) % slides.length;
+                updateSlides();
+            };
+
+            const stopAutoplay = () => {
+                if (autoplayId) {
+                    clearInterval(autoplayId);
+                    autoplayId = null;
+                }
+            };
+
+            const startAutoplay = () => {
+                stopAutoplay();
+                autoplayId = setInterval(() => {
+                    goToSlide(index + 1);
+                }, 6000);
+            };
+
+            dots.forEach((dot, dotIndex) => {
+                dot.addEventListener('click', () => {
+                    goToSlide(dotIndex);
+                    startAutoplay();
+                });
+            });
+
+            slider.addEventListener('mouseenter', stopAutoplay);
+            slider.addEventListener('mouseleave', startAutoplay);
+
+            updateSlides();
+            startAutoplay();
+        }
 
     </script>
 </body>

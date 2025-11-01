@@ -1,0 +1,21 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DCFCE7" />
+      <stop offset="100%" stop-color="#E0F2FE" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="40" fill="url(#bg3)" />
+  <g transform="translate(140,120)">
+    <rect width="520" height="360" rx="36" fill="#F8FAFC" stroke="#0EA5E9" stroke-width="4" />
+    <g transform="translate(60,80)">
+      <path d="M40 160c40-120 120-160 200-80s160 40 200-40" stroke="#0EA5E9" stroke-width="18" stroke-linecap="round" fill="none" />
+      <path d="M60 180c40-90 120-120 200-60s160 30 200-30" stroke="#22C55E" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.7" />
+      <circle cx="160" cy="120" r="24" fill="#22C55E" />
+      <circle cx="280" cy="80" r="18" fill="#0EA5E9" />
+      <circle cx="360" cy="140" r="22" fill="#F97316" opacity="0.85" />
+    </g>
+    <text x="80" y="60" font-family="'Inter', sans-serif" font-size="38" font-weight="700" fill="#0F172A">Analytics Dashboard</text>
+    <text x="80" y="108" font-family="'Inter', sans-serif" font-size="22" fill="#475569">Predictive maintenance & insights</text>
+  </g>
+</svg>

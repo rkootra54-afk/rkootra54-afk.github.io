@@ -1,0 +1,16 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ECFDF5" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg1)" rx="40" />
+  <circle cx="620" cy="160" r="90" fill="#10B981" opacity="0.2" />
+  <path d="M160 420h360c22 0 40-18 40-40V200c0-22-18-40-40-40H260l-80 80v140c0 22 18 40 40 40z" fill="#111827" opacity="0.85" />
+  <rect x="220" y="220" width="320" height="160" rx="20" fill="#1F2937" />
+  <rect x="240" y="240" width="280" height="120" rx="16" fill="#F9FAFB" />
+  <text x="260" y="295" font-family="'Inter', sans-serif" font-size="32" font-weight="700" fill="#111827">Smart EV Pack</text>
+  <text x="260" y="335" font-family="'Inter', sans-serif" font-size="20" fill="#4B5563">High density cells • BMS 4.0</text>
+  <text x="260" y="370" font-family="'Inter', sans-serif" font-size="18" fill="#10B981">Lithon Energy</text>
+</svg>
